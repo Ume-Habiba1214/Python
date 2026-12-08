@@ -1,7 +1,7 @@
 #! /usr/bin/python3
 import unittest
 from parameterized import parameterized
-from reversewords import reverse_word
+from refresh_basic.Reverse_words.reversewords import reverse_word
 
 
 class TestReverseWords(unittest.TestCase):

@@ -1,7 +1,7 @@
 #! /usr/bin/python3
 import unittest
 from parameterized import parameterized
-from subarray import findsubarray
+from refresh_basic.subsequence.subarray import findsubarray
 
 
 class TestSubarray(unittest.TestCase):
