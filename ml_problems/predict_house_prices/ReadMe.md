@@ -27,3 +27,34 @@ Regression task: y = MedHouseVal (in units of $100,000), 𝒴 ⊆ ℝ.
   Correlation only measures linear relationships.
 
 **Next step:** build a first model f(x) = θ₀ + θ₁x using median income.
+## Step 2: A first model by hand
+
+**Model:** a straight line using one feature, x = MedInc:
+
+f(x | θ) = θ₀ + θ₁·x
+
+- θ₀ (intercept): the prediction when x = 0
+- θ₁ (slope): how much the prediction changes when x increases by 1.
+  Example: θ₁ = 0.4 means +$10,000 income → +$40,000 predicted price.
+- Parameter space Θ = ℝ² (any pair θ₀, θ₁).
+  Hypothesis space ℋ = all straight lines. Choosing θ = choosing a model.
+
+**Four hand-picked models:**
+
+| Model | θ₀ | θ₁ | Prediction for MedInc = 5 ($50,000) |
+|---|---|---|---|
+| A | 0.5 | 0.4 | $250,000 |
+| B | 2.0 | 0 | $200,000 (constant model, ignores income) |
+| C | 0 | 1.0 | $500,000 |
+| D (my guess) | 0.2 | 0.5 | $270,000 |
+
+![four lines over the data](step2_lines.png)
+
+**Findings**
+- Different θ give very different predictions for the same district
+  ($200,000 to $500,000).
+- C is far too steep, B ignores income. A and D both run through the data.
+- By eye it is impossible to say whether A or D is better: we need one
+  number that measures how far each model is from the real prices.
+
+**Next step:** loss functions and empirical risk, to score each model.
