@@ -47,3 +47,23 @@ print(f"A  MSE: {A_mse:.3f}  MAE: {A_mae:.3f}")
 print(f"B  MSE: {B_mse:.3f}  MAE: {B_mae:.3f}")
 print(f"C  MSE: {C_mse:.3f}  MAE: {C_mae:.3f}")
 print(f"D  MSE: {D_mse:.3f}  MAE: {D_mae:.3f}")
+
+# --- Grid search: try many θ and keep the one with the smallest MSE ---
+thetas0 = np.linspace(0, 1, 21)    # 0.00, 0.05, 0.10, … 1.00
+thetas1 = np.linspace(0, 1, 21)
+count=0
+best_mse= 0.703
+best_t0=0.5
+best_t1=0.4
+for t0 in thetas0:
+    for t1 in thetas1:            # loop inside a loop → every combination
+        count+=1
+        new_mse=l2_risk(y,predict(x, t0, t1))
+        if new_mse < best_mse:
+            best_mse = new_mse
+            best_t0 = t0
+            best_t1 = t1
+
+print(f"Best MSE: {best_mse}  Best Theta0: {best_t0}  Best Theta1: {best_t1}   Total  tries: {count}")
+        
+
