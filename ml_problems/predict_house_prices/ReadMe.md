@@ -57,4 +57,27 @@ f(x | θ) = θ₀ + θ₁·x
 - By eye it is impossible to say whether A or D is better: we need one
   number that measures how far each model is from the real prices.
 
-**Next step:** loss functions and empirical risk, to score each model.
+## Step 3: Which line is best? Loss and empirical risk
+
+- Residual: r = y − f(x). Errors are made non-negative with a loss:
+  L2 = (y − f(x))², L1 = |y − f(x)|. L2 punishes big errors more.
+- Empirical risk = mean loss over all districts (MSE for L2, MAE for L1).
+- Best model: θ̂ = argmin R_emp(θ)  (argmin returns the θ, min returns the risk).
+
+| Model | θ₀ | θ₁ | MSE | MAE |
+|---|---|---|---|---|
+| A | 0.5 | 0.4 | 0.703 | 0.625 |
+| B (constant) | 2.0 | 0 | 1.336 | 0.900 |
+| C | 0 | 1.0 | 5.172 | 1.896 |
+| D (my guess) | 0.2 | 0.5 | 0.730 | 0.643 |
+
+**Findings**
+- A wins on both MSE and MAE. My visual guess D was worse: always measure.
+- Using income roughly halves the error of the constant model (0.70 vs 1.34).
+- MAE 0.625 means predictions are off by about $62,500 on average.
+- Grid search (21 × 21 = 441 lines, step 0.05) found θ₀ = 0.5, θ₁ = 0.4,
+  MSE 0.703. The true best lies between grid points.
+- Grid search does not scale: 9 parameters with 21 values each would need
+  21⁹ ≈ 794 billion tries.
+
+**Next step:** gradient descent, to find θ without trying everything.
