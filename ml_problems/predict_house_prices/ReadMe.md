@@ -80,4 +80,32 @@ f(x | θ) = θ₀ + θ₁·x
 - Grid search does not scale: 9 parameters with 21 values each would need
   21⁹ ≈ 794 billion tries.
 
-**Next step:** gradient descent, to find θ without trying everything.
+## Step 4: Let the computer find θ (gradient descent)
+
+**Idea:** start with θ = (0, 0) and repeatedly take a small step downhill
+on the MSE: θ ← θ − α · gradient.
+
+- g0 = −2 · mean(residual): should the line move up or down?
+- g1 = −2 · mean(residual · x): should the line tilt steeper or flatter?
+- α (learning rate) = step size. 2,000 iterations.
+
+**Result (α = 0.01):** θ₀ = 0.450, θ₁ = 0.418, MSE = 0.70113.
+Better than grid search (0.7027), and found without trying every line.
+
+![learning curve](step4_learning_curve.png)
+
+**Learning rate experiment** (2,000 iterations each):
+
+| α | Final MSE | What happened |
+|---|---|---|
+| 0.001 | 0.70727 | too small: correct but slow, not finished |
+| 0.01 | 0.70113 | good: done after ~1,000 iterations |
+| 0.05 | 0.70113 | fastest: done after ~100 iterations |
+| 0.08 | exploded | too big: MSE grew to ~10³⁰³, then nan |
+
+**Findings**
+- The MSE drops steeply in the first few iterations, then improves slowly.
+- The best learning rate lies just below the point where training explodes.
+- If the loss goes up or becomes nan, lower the learning rate first.
+
+**Next step:** the exact solution (normal equation) and all 8 features.
